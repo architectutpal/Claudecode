@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>twoorg — the women originals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #fafafa;
+      --cream: #f5f0ea;
+      --rose: #c9a98a;
+      --blush: #e8d5c4;
+      --charcoal: #2c2c2c;
+      --muted: #8a8a8a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(250, 250, 250, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      display: block;
+      font-size: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--rose); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-actions a {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--charcoal);
+      transition: color 0.2s;
+    }
+
+    .nav-actions a:hover { color: var(--rose); }
+
+    .btn-cart {
+      background: var(--black);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2rem;
+      transition: background 0.2s !important;
+    }
+
+    .btn-cart:hover { background: var(--rose) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 5rem;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--black);
+      color: var(--black);
+      padding: 0.9rem 2.2rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover { background: var(--black); color: var(--white); transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bike-svg {
+      width: 75%;
+      max-width: 500px;
+      animation: floatBike 4s ease-in-out infinite;
+    }
+
+    @keyframes floatBike {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-16px); }
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      right: 3rem;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: spin 12s linear infinite;
+    }
+
+    .hero-badge-text {
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      background: var(--black);
+      color: var(--white);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-track span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0 2.5rem;
+    }
+
+    .marquee-track .dot {
+      color: var(--rose);
+      padding: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .stat-item {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--black);
+    }
+
+    /* ── PRODUCTS ── */
+    .products {
+      padding: 0 3rem 6rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover { transform: translateY(-6px); }
+
+    .product-card:hover .product-img { box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+
+    .product-img {
+      background: var(--cream);
+      border-radius: 1rem;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 260px;
+      margin-bottom: 1.25rem;
+      transition: box-shadow 0.3s;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-img svg { width: 90%; max-width: 220px; }
+
+    .product-tag {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2rem;
+    }
+
+    .product-tag.new { background: var(--rose); }
+
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .product-price .old {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-left: 0.5rem;
+      font-weight: 400;
+    }
+
+    .btn-add {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 2rem;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover { background: var(--rose); }
+
+    /* ── FEATURE SPLIT ── */
+    .feature-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+      margin-bottom: 0;
+    }
+
+    .feature-visual {
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem;
+    }
+
+    .feature-visual svg { width: 80%; max-width: 360px; }
+
+    .feature-content {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem;
+    }
+
+    .feature-content .section-eyebrow { text-align: left; }
+
+    .feature-content .section-title { text-align: left; margin-bottom: 1.5rem; }
+
+    .feature-content p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-weight: 300;
+      max-width: 400px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      font-weight: 400;
+    }
+
+    .feature-list li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      flex-shrink: 0;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      padding: 6rem 3rem;
+      background: var(--black);
+    }
+
+    .testimonials .section-eyebrow { color: var(--rose); }
+    .testimonials .section-title { color: var(--white); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      padding: 2rem;
+    }
+
+    .stars {
+      color: var(--rose);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .author-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .author-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .author-location {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      padding: 6rem 3rem;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .newsletter .section-title { margin-bottom: 1rem; }
+
+    .newsletter p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      border: 1.5px solid var(--black);
+      border-radius: 2rem;
+      overflow: hidden;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.85rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      background: transparent;
+      color: var(--black);
+    }
+
+    .newsletter-form input::placeholder { color: var(--muted); }
+
+    .newsletter-form button {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 1.8rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .newsletter-form button:hover { background: var(--rose); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,0.6);
+      padding: 4rem 3rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .nav-logo {
+      color: var(--white);
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      max-width: 240px;
+      font-weight: 300;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .footer-col ul a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-col ul a:hover { color: var(--rose); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p { font-size: 0.75rem; font-weight: 300; }
+
+    .social-links { display: flex; gap: 1rem; }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.7rem;
+      transition: all 0.2s;
+    }
+
+    .social-links a:hover { border-color: var(--rose); color: var(--rose); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-text { padding: 4rem 2rem 2rem; }
+      .hero-visual { min-height: 50vw; }
+      .products { padding: 0 1.5rem 4rem; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+      .feature-split { grid-template-columns: 1fr; }
+      .feature-content { padding: 3rem 2rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    }
+
+    @media (max-width: 560px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    twoorg
+    <span>the women originals</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Bikes</a></li>
+    <li><a href="#">Gear</a></li>
+    <li><a href="#">Apparel</a></li>
+    <li><a href="#">Stories</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#">Sign in</a>
+    <a href="#" class="btn-cart">Cart (0)</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">New Collection 2026</p>
+    <h1 class="hero-title">Ride Bold,<br/>Ride <em>Original</em></h1>
+    <p class="hero-desc">Bikes built for women who move on their own terms. Precision engineering meets unmistakable design — because you were never meant to fit in.</p>
+    <div class="hero-cta">
+      <a href="#" class="btn-primary">Shop the Collection</a>
+      <a href="#" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <!-- Main hero bike SVG -->
+    <svg class="hero-bike-svg" viewBox="0 0 520 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Rear wheel -->
+      <circle cx="140" cy="240" r="90" stroke="#0a0a0a" stroke-width="14" fill="none"/>
+      <circle cx="140" cy="240" r="70" stroke="#c9a98a" stroke-width="2" fill="none" opacity="0.4"/>
+      <circle cx="140" cy="240" r="14" fill="#0a0a0a"/>
+      <!-- Rear spokes -->
+      <line x1="140" y1="150" x2="140" y2="330" stroke="#0a0a0a" stroke-width="2"/>
+      <line x1="50" y1="240" x2="230" y2="240" stroke="#0a0a0a" stroke-width="2"/>
+      <line x1="76" y1="176" x2="204" y2="304" stroke="#0a0a0a" stroke-width="2"/>
+      <line x1="76" y1="304" x2="204" y2="176" stroke="#0a0a0a" stroke-width="2"/>
+      <!-- Front wheel -->
+      <circle cx="380" cy="240" r="90" stroke="#0a0a0a" stroke-width="14" fill="none"/>
+      <circle cx="380" cy="240" r="70" stroke="#c9a98a" stroke-width="2" fill="none" opacity="0.4"/>
+      <circle cx="380" cy="240" r="14" fill="#0a0a0a"/>
+      <!-- Front spokes -->
+      <line x1="380" y1="150" x2="380" y2="330" stroke="#0a0a0a" stroke-width="2"/>
+      <line x1="290" y1="240" x2="470" y2="240" stroke="#0a0a0a" stroke-width="2"/>
+      <line x1="316" y1="176" x2="444" y2="304" stroke="#0a0a0a" stroke-width="2"/>
+      <line x1="316" y1="304" x2="444" y2="176" stroke="#0a0a0a" stroke-width="2"/>
+      <!-- Frame -->
+      <line x1="140" y1="240" x2="260" y2="130" stroke="#0a0a0a" stroke-width="12" stroke-linecap="round"/>
+      <line x1="260" y1="130" x2="380" y2="240" stroke="#0a0a0a" stroke-width="12" stroke-linecap="round"/>
+      <line x1="260" y1="130" x2="230" y2="240" stroke="#0a0a0a" stroke-width="12" stroke-linecap="round"/>
+      <line x1="140" y1="240" x2="230" y2="240" stroke="#0a0a0a" stroke-width="12" stroke-linecap="round"/>
+      <!-- Seat tube -->
+      <line x1="230" y1="240" x2="260" y2="130" stroke="#0a0a0a" stroke-width="12" stroke-linecap="round"/>
+      <!-- Top tube accent -->
+      <line x1="260" y1="130" x2="340" y2="150" stroke="#c9a98a" stroke-width="8" stroke-linecap="round"/>
+      <!-- Seat -->
+      <rect x="215" y="110" width="72" height="14" rx="7" fill="#0a0a0a"/>
+      <rect x="220" y="116" width="62" height="8" rx="4" fill="#c9a98a"/>
+      <!-- Handlebar stem -->
+      <line x1="340" y1="150" x2="355" y2="110" stroke="#0a0a0a" stroke-width="10" stroke-linecap="round"/>
+      <!-- Handlebars -->
+      <line x1="338" y1="110" x2="374" y2="110" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round"/>
+      <!-- Crank -->
+      <circle cx="230" cy="240" r="20" fill="none" stroke="#0a0a0a" stroke-width="6"/>
+      <circle cx="230" cy="240" r="6" fill="#c9a98a"/>
+      <line x1="215" y1="255" x2="215" y2="285" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+      <line x1="210" y1="285" x2="220" y2="285" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+      <line x1="245" y1="225" x2="245" y2="195" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+      <line x1="240" y1="195" x2="250" y2="195" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+      <!-- Chain ring -->
+      <circle cx="230" cy="240" r="30" fill="none" stroke="#c9a98a" stroke-width="3" stroke-dasharray="8 4"/>
+    </svg>
+    <div class="hero-badge">
+      <p class="hero-badge-text">Women<br/>Built<br/>★ 2026 ★</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span>Free shipping over $150</span><span class="dot">✦</span>
+    <span>Crafted for women</span><span class="dot">✦</span>
+    <span>Lifetime frame warranty</span><span class="dot">✦</span>
+    <span>Women-led design studio</span><span class="dot">✦</span>
+    <span>New 2026 collection live</span><span class="dot">✦</span>
+    <span>Free shipping over $150</span><span class="dot">✦</span>
+    <span>Crafted for women</span><span class="dot">✦</span>
+    <span>Lifetime frame warranty</span><span class="dot">✦</span>
+    <span>Women-led design studio</span><span class="dot">✦</span>
+    <span>New 2026 collection live</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <p class="stat-number">12K+</p>
+    <p class="stat-label">Riders worldwide</p>
+  </div>
+  <div class="stat-item">
+    <p class="stat-number">4.9★</p>
+    <p class="stat-label">Average rating</p>
+  </div>
+  <div class="stat-item">
+    <p class="stat-number">8 yrs</p>
+    <p class="stat-label">Women-owned</p>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section>
+  <div class="section-header">
+    <p class="section-eyebrow">Featured Bikes</p>
+    <h2 class="section-title">The Originals Collection</h2>
+  </div>
+  <div class="products">
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img" style="background:#f0ece6;">
+          <span class="product-tag new">New</span>
+          <svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="72" cy="130" r="52" stroke="#0a0a0a" stroke-width="9" fill="none"/>
+            <circle cx="72" cy="130" r="8" fill="#0a0a0a"/>
+            <circle cx="208" cy="130" r="52" stroke="#0a0a0a" stroke-width="9" fill="none"/>
+            <circle cx="208" cy="130" r="8" fill="#0a0a0a"/>
+            <line x1="72" y1="130" x2="145" y2="60" stroke="#c9a98a" stroke-width="8" stroke-linecap="round"/>
+            <line x1="145" y1="60" x2="208" y2="130" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round"/>
+            <line x1="145" y1="60" x2="130" y2="130" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round"/>
+            <line x1="72" y1="130" x2="130" y2="130" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round"/>
+            <line x1="130" y1="130" x2="145" y2="60" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round"/>
+            <rect x="120" y="42" width="44" height="10" rx="5" fill="#0a0a0a"/>
+            <rect x="123" y="46" width="38" height="6" rx="3" fill="#c9a98a"/>
+            <line x1="175" y1="68" x2="185" y2="45" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/>
+            <line x1="172" y1="45" x2="198" y2="45" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="130" cy="130" r="14" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+            <circle cx="130" cy="130" r="4" fill="#c9a98a"/>
+          </svg>
+        </div>
+        <p class="product-name">Aura Lightweight Road</p>
+        <p class="product-sub">Carbon frame · 7.2 kg · 21-speed</p>
+        <div class="product-footer">
+          <p class="product-price">$2,499 <span class="old">$2,899</span></p>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img" style="background:#ede8e0;">
+          <span class="product-tag">Bestseller</span>
+          <svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="72" cy="130" r="52" stroke="#0a0a0a" stroke-width="9" fill="none"/>
+            <circle cx="72" cy="130" r="8" fill="#0a0a0a"/>
+            <circle cx="208" cy="130" r="52" stroke="#0a0a0a" stroke-width="9" fill="none"/>
+            <circle cx="208" cy="130" r="8" fill="#0a0a0a"/>
+            <line x1="72" y1="130" x2="140" y2="65" stroke="#0a0a0a" stroke-width="9" stroke-linecap="round"/>
+            <line x1="140" y1="65" x2="208" y2="130" stroke="#c9a98a" stroke-width="9" stroke-linecap="round"/>
+            <line x1="140" y1="65" x2="125" y2="130" stroke="#0a0a0a" stroke-width="9" stroke-linecap="round"/>
+            <line x1="72" y1="130" x2="125" y2="130" stroke="#0a0a0a" stroke-width="9" stroke-linecap="round"/>
+            <rect x="115" y="48" width="50" height="11" rx="5.5" fill="#0a0a0a"/>
+            <line x1="172" y1="72" x2="182" y2="46" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/>
+            <line x1="168" y1="46" x2="194" y2="46" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="125" cy="130" r="16" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+            <circle cx="125" cy="130" r="5" fill="#c9a98a"/>
+            <!-- suspension fork -->
+            <line x1="196" y1="80" x2="208" y2="130" stroke="#0a0a0a" stroke-width="10" stroke-linecap="round"/>
+            <line x1="203" y1="100" x2="214" y2="115" stroke="#c9a98a" stroke-width="4"/>
+          </svg>
+        </div>
+        <p class="product-name">Terra Trail MTB</p>
+        <p class="product-sub">Alloy frame · Hydraulic disc brakes · 27.5"</p>
+        <div class="product-footer">
+          <p class="product-price">$1,799</p>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img" style="background:#e8e2d9;">
+          <span class="product-tag new">Limited</span>
+          <svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="72" cy="130" r="52" stroke="#0a0a0a" stroke-width="9" fill="none"/>
+            <circle cx="72" cy="130" r="8" fill="#0a0a0a"/>
+            <circle cx="208" cy="130" r="52" stroke="#0a0a0a" stroke-width="9" fill="none"/>
+            <circle cx="208" cy="130" r="8" fill="#0a0a0a"/>
+            <!-- step-through frame -->
+            <path d="M72 130 Q120 130 145 80 Q160 55 180 68 L208 130" stroke="#0a0a0a" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M145 80 Q130 105 125 130" stroke="#c9a98a" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <line x1="72" y1="130" x2="125" y2="130" stroke="#0a0a0a" stroke-width="9" stroke-linecap="round"/>
+            <rect x="128" y="52" width="40" height="10" rx="5" fill="#0a0a0a"/>
+            <rect x="131" y="56" width="34" height="6" rx="3" fill="#c9a98a"/>
+            <line x1="172" y1="68" x2="180" y2="44" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round"/>
+            <line x1="168" y1="44" x2="192" y2="44" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="125" cy="130" r="15" fill="none" stroke="#0a0a0a" stroke-width="4"/>
+            <!-- basket -->
+            <rect x="155" y="44" width="30" height="18" rx="3" fill="none" stroke="#c9a98a" stroke-width="3"/>
+            <line x1="165" y1="44" x2="165" y2="62" stroke="#c9a98a" stroke-width="2"/>
+            <line x1="175" y1="44" x2="175" y2="62" stroke="#c9a98a" stroke-width="2"/>
+          </svg>
+        </div>
+        <p class="product-name">Bloom City Cruiser</p>
+        <p class="product-sub">Step-through · E-assist · Bamboo accents</p>
+        <div class="product-footer">
+          <p class="product-price">$3,199</p>
+          <button class="btn-add">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE SPLIT -->
+<section class="feature-split">
+  <div class="feature-visual">
+    <!-- Gear/accessory visual -->
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Helmet -->
+      <ellipse cx="200" cy="200" rx="110" ry="80" fill="#c9a98a" opacity="0.15"/>
+      <path d="M100 210 Q105 130 200 120 Q295 130 300 210 L290 230 Q200 260 110 230 Z" fill="#fafafa" stroke="#c9a98a" stroke-width="6"/>
+      <path d="M130 220 Q200 240 270 220" stroke="#0a0a0a" stroke-width="4" fill="none"/>
+      <ellipse cx="200" cy="155" rx="60" ry="28" fill="#c9a98a" opacity="0.3"/>
+      <!-- Strap -->
+      <line x1="130" y1="228" x2="120" y2="270" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="270" y1="228" x2="280" y2="270" stroke="#0a0a0a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M120 270 Q200 290 280 270" stroke="#0a0a0a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Buckle -->
+      <rect x="187" y="276" width="26" height="14" rx="4" fill="#0a0a0a"/>
+      <!-- Vents -->
+      <rect x="155" y="135" width="20" height="40" rx="8" fill="#0a0a0a" opacity="0.15"/>
+      <rect x="190" y="130" width="20" height="44" rx="8" fill="#0a0a0a" opacity="0.15"/>
+      <rect x="225" y="135" width="20" height="40" rx="8" fill="#0a0a0a" opacity="0.15"/>
+    </svg>
+  </div>
+  <div class="feature-content">
+    <p class="section-eyebrow">Built Different</p>
+    <h2 class="section-title">Gear made for<br/><em style="font-family:'Playfair Display',serif;font-style:italic;color:var(--rose);">your body</em></h2>
+    <p>Every component — from saddle geometry to handlebar reach — is engineered specifically for women's biomechanics. No afterthought adaptations, only originals.</p>
+    <ul class="feature-list">
+      <li>Ergonomic saddles designed by women physiotherapists</li>
+      <li>Narrower Q-factor cranks for natural pedaling motion</li>
+      <li>Shorter reach handlebars, zero compromise on control</li>
+      <li>Lightweight alloy & carbon options from 6.8 kg</li>
+      <li>Matching helmet, gloves & apparel sets</li>
+    </ul>
+    <a href="#" class="btn-primary">Explore Gear</a>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <p class="section-eyebrow">Rider Stories</p>
+    <h2 class="section-title">From the saddle</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="stars">★★★★★</p>
+      <p class="testimonial-text">"The Aura Road is the first bike I've ever owned that truly fits me. No more shoulder ache after long rides — it's like it was designed reading my mind."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SK</div>
+        <div>
+          <p class="author-name">Sarah K.</p>
+          <p class="author-location">Portland, OR</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="stars">★★★★★</p>
+      <p class="testimonial-text">"I switched from a big-brand unisex MTB and the Terra Trail handles completely differently — in the best way. I'm faster on the trails and I actually feel safe."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div>
+          <p class="author-name">Maya R.</p>
+          <p class="author-location">Denver, CO</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="stars">★★★★★</p>
+      <p class="testimonial-text">"The Bloom City is my daily commuter and weekend cruiser. People stop me on the street to ask about it. The bamboo detail is just *chef's kiss*."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JL</div>
+        <div>
+          <p class="author-name">Jin L.</p>
+          <p class="author-location">Brooklyn, NY</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="section-header" style="padding-bottom:0;">
+    <p class="section-eyebrow">Stay in the loop</p>
+    <h2 class="section-title">Ride updates, first drops,<br/>women who move.</h2>
+  </div>
+  <p style="margin-top:1rem;">Join 12,000+ riders. No spam, just good things.</p>
+  <form class="newsletter-form" onsubmit="return false;">
+    <input type="email" placeholder="your@email.com" />
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#">twoorg<span>the women originals</span></a>
+      <p>Built by women, for women who ride. We design bikes that fit your life — fast, beautiful, and unapologetically original.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Road Bikes</a></li>
+        <li><a href="#">Mountain Bikes</a></li>
+        <li><a href="#">City & Cruiser</a></li>
+        <li><a href="#">Electric Bikes</a></li>
+        <li><a href="#">Helmets & Gear</a></li>
+        <li><a href="#">Apparel</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Design Studio</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Warranty</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Find a Dealer</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 twoorg — the women originals. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" title="Instagram">In</a>
+      <a href="#" title="TikTok">Tk</a>
+      <a href="#" title="Pinterest">Pt</a>
+      <a href="#" title="Twitter/X">𝕏</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
